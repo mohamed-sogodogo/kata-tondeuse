@@ -11,14 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Transforme les lignes du fichier d'entrée en objets métier :
- * - une pelouse
- * - une liste de programmes de tondeuses.
- * Format attendu :
+ * Parse les lignes du fichier d'entrée en pelouse + programmes de tondeuses.
+ * Format :
  *  Ligne 1 : "maxX maxY"
  *  Puis, pour chaque tondeuse :
- *    Ligne position : "x y O"
- *    Ligne commandes: "GAGAGAGAA"
+ *    "x y O"
+ *    "GAGAGAGAA"
  */
 public class ScenarioParser {
 

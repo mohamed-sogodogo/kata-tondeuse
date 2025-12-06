@@ -1,17 +1,8 @@
 package com.tondeuse.domain.model;
 
 /**
- * Représente une tondeuse positionnée sur une pelouse.
- *
- * Elle possède :
- * - une position (x, y)
- * - une orientation (N, E, S, W)
- *
- * Elle peut :
- * - tourner à gauche (G)
- * - tourner à droite (D)
- * - avancer (A) d'une case dans la direction actuelle,
- *   sans jamais sortir de la pelouse.
+ * Tondeuse positionnée sur une pelouse, avec une position et une orientation.
+ * Elle peut tourner (G/D) et avancer (A) dans la limite de la pelouse.
  */
 public class Mower {
 

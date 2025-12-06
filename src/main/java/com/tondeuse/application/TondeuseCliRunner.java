@@ -12,7 +12,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Orchestration de l'exécution du kata en mode ligne de commande.
+ * Point d'entrée de l'application.
  */
 public class TondeuseCliRunner {
 
