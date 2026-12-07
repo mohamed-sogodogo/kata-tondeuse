@@ -7,22 +7,10 @@ import java.util.List;
  * - un état initial (position + orientation)
  * - une liste de commandes à exécuter séquentiellement.
  */
-public class MowerProgram {
+public record MowerProgram(Mower initialMower, List<Command> commands) {
 
-    private final Mower initialMower;
-    private final List<Command> commands;
-
-    public MowerProgram(Mower initialMower, List<Command> commands) {
+    public MowerProgram {
         // On copie la liste pour éviter toute modification externe.
-        this.initialMower = initialMower;
-        this.commands = List.copyOf(commands);
-    }
-
-    public Mower getInitialMower() {
-        return initialMower;
-    }
-
-    public List<Command> getCommands() {
-        return commands;
+        commands = List.copyOf(commands);
     }
 }

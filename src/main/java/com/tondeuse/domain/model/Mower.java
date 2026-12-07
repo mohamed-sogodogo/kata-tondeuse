@@ -3,57 +3,31 @@ package com.tondeuse.domain.model;
 /**
  * Tondeuse positionnée sur une pelouse, avec une position et une orientation.
  * Elle peut tourner (G/D) et avancer (A) dans la limite de la pelouse.
+ * Immuable : chaque commande renvoie un nouvel état.
  */
-public class Mower {
-
-    private Position position;
-    private Orientation orientation;
-
-    public Mower(Position position, Orientation orientation) {
-        this.position = position;
-        this.orientation = orientation;
-    }
-
-    public Position getPosition() {
-        return position;
-    }
-
-    public Orientation getOrientation() {
-        return orientation;
-    }
+public record Mower(Position position, Orientation orientation) {
 
     /**
-     * Exécute une commande dans le contexte d'une pelouse.
+     * Renvoie l'état de la tondeuse après exécution d'une commande sur la pelouse.
      */
-    public void execute(Command command, Lawn lawn) {
-        switch (command) {
-            case G -> turnLeft();
-            case D -> turnRight();
+    public Mower execute(Command command, Lawn lawn) {
+        return switch (command) {
+            case G -> new Mower(position, orientation.turnLeft());
+            case D -> new Mower(position, orientation.turnRight());
             case A -> advanceIfPossible(lawn);
-        }
-    }
-
-    private void turnLeft() {
-        this.orientation = orientation.turnLeft();
-    }
-
-    private void turnRight() {
-        this.orientation = orientation.turnRight();
+        };
     }
 
     /**
-     * Calcule la prochaine position selon l'orientation actuelle,
-     * et met à jour la position uniquement si elle reste dans la pelouse.
+     * Avance d'une case, ou reste sur place si la case visée est hors de la pelouse.
      */
-    private void advanceIfPossible(Lawn lawn) {
+    private Mower advanceIfPossible(Lawn lawn) {
         Position candidate = nextPosition();
-        if (lawn.isInside(candidate)) {
-            this.position = candidate;
-        }
+        return lawn.isInside(candidate) ? new Mower(candidate, orientation) : this;
     }
 
     /**
-     * Ne modifie pas l'état, renvoie la position théorique après un "A".
+     * Position théorique après un "A", sans tenir compte des bornes.
      */
     private Position nextPosition() {
         int x = position.x();

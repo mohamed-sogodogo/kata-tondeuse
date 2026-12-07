@@ -23,17 +23,19 @@ public class MowerSimulator {
      * @param lawn     pelouse (bornes de déplacement)
      * @param programs liste des programmes de tondeuses
      * @return liste des tondeuses dans leur état final (dans le même ordre que les programmes)
+     * @throws IllegalArgumentException si une tondeuse démarre hors de la pelouse
      */
     public List<Mower> run(Lawn lawn, List<MowerProgram> programs) {
         List<Mower> result = new ArrayList<>();
 
         for (MowerProgram program : programs) {
-            // On part d'une nouvelle tondeuse avec la même position et orientation
-            Mower initial = program.getInitialMower();
-            Mower mower = new Mower(initial.getPosition(), initial.getOrientation());
+            Mower mower = program.initialMower();
+            if (!lawn.isInside(mower.position())) {
+                throw new IllegalArgumentException("Mower starts outside the lawn: " + mower.position());
+            }
 
-            for (Command command : program.getCommands()) {
-                mower.execute(command, lawn);
+            for (Command command : program.commands()) {
+                mower = mower.execute(command, lawn);
             }
 
             result.add(mower);
