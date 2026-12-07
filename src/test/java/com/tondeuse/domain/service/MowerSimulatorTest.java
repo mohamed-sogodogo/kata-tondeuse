@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Test d'acceptation métier basé sur l'exemple du sujet.
@@ -39,11 +40,22 @@ class MowerSimulatorTest {
 
         // Vérification des positions finales (spécification du kata)
         Mower firstFinal = result.get(0);
-        assertEquals(new Position(1, 3), firstFinal.getPosition());
-        assertEquals(Orientation.N, firstFinal.getOrientation());
+        assertEquals(new Position(1, 3), firstFinal.position());
+        assertEquals(Orientation.N, firstFinal.orientation());
 
         Mower secondFinal = result.get(1);
-        assertEquals(new Position(5, 1), secondFinal.getPosition());
-        assertEquals(Orientation.E, secondFinal.getOrientation());
+        assertEquals(new Position(5, 1), secondFinal.position());
+        assertEquals(Orientation.E, secondFinal.orientation());
+    }
+
+    @Test
+    void rejectsMowerStartingOutsideLawn() {
+        Lawn lawn = new Lawn(5, 5);
+        Mower outside = new Mower(new Position(9, 9), Orientation.N);
+        List<MowerProgram> programs = List.of(new MowerProgram(outside, List.of(Command.A)));
+
+        MowerSimulator simulator = new MowerSimulator();
+
+        assertThrows(IllegalArgumentException.class, () -> simulator.run(lawn, programs));
     }
 }

@@ -14,10 +14,10 @@ class MowerTest {
         Lawn lawn = new Lawn(5, 5);
         Mower mower = new Mower(new Position(1, 1), Orientation.N);
 
-        mower.execute(Command.A, lawn);
+        Mower result = mower.execute(Command.A, lawn);
 
-        assertEquals(new Position(1, 2), mower.getPosition());
-        assertEquals(Orientation.N, mower.getOrientation());
+        assertEquals(new Position(1, 2), result.position());
+        assertEquals(Orientation.N, result.orientation());
     }
 
     @Test
@@ -25,10 +25,10 @@ class MowerTest {
         Lawn lawn = new Lawn(5, 5);
         Mower mower = new Mower(new Position(1, 1), Orientation.E);
 
-        mower.execute(Command.A, lawn);
+        Mower result = mower.execute(Command.A, lawn);
 
-        assertEquals(new Position(2, 1), mower.getPosition());
-        assertEquals(Orientation.E, mower.getOrientation());
+        assertEquals(new Position(2, 1), result.position());
+        assertEquals(Orientation.E, result.orientation());
     }
 
     @Test
@@ -36,11 +36,11 @@ class MowerTest {
         Lawn lawn = new Lawn(5, 5);
         Mower mower = new Mower(new Position(0, 0), Orientation.S);
 
-        mower.execute(Command.A, lawn);
+        Mower result = mower.execute(Command.A, lawn);
 
-        assertEquals(new Position(0, 0), mower.getPosition());
+        assertEquals(new Position(0, 0), result.position());
         // Orientation inchangée
-        assertEquals(Orientation.S, mower.getOrientation());
+        assertEquals(Orientation.S, result.orientation());
     }
 
     @Test
@@ -49,10 +49,10 @@ class MowerTest {
         Position initialPosition = new Position(2, 3);
         Mower mower = new Mower(initialPosition, Orientation.N);
 
-        mower.execute(Command.G, lawn);
+        Mower result = mower.execute(Command.G, lawn);
 
-        assertEquals(initialPosition, mower.getPosition());
-        assertEquals(Orientation.W, mower.getOrientation());
+        assertEquals(initialPosition, result.position());
+        assertEquals(Orientation.W, result.orientation());
     }
 
     @Test
@@ -61,9 +61,9 @@ class MowerTest {
         Position initialPosition = new Position(2, 3);
         Mower mower = new Mower(initialPosition, Orientation.N);
 
-        mower.execute(Command.D, lawn);
+        Mower result = mower.execute(Command.D, lawn);
 
-        assertEquals(initialPosition, mower.getPosition());
-        assertEquals(Orientation.E, mower.getOrientation());
+        assertEquals(initialPosition, result.position());
+        assertEquals(Orientation.E, result.orientation());
     }
 }

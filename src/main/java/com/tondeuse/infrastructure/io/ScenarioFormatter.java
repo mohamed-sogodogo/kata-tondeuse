@@ -19,7 +19,7 @@ public class ScenarioFormatter {
     }
 
     private String formatMower(Mower mower) {
-        Position p = mower.getPosition();
-        return p.x() + " " + p.y() + " " + mower.getOrientation();
+        Position p = mower.position();
+        return p.x() + " " + p.y() + " " + mower.orientation();
     }
 }

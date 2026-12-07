@@ -6,6 +6,7 @@ import com.tondeuse.domain.model.Mower;
 import com.tondeuse.domain.model.MowerProgram;
 import com.tondeuse.domain.model.Orientation;
 import com.tondeuse.domain.model.Position;
+import com.tondeuse.domain.model.Scenario;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,11 +18,13 @@ import java.util.List;
  *  Puis, pour chaque tondeuse :
  *    "x y O"
  *    "GAGAGAGAA"
+ * Les lignes vides en fin de fichier sont ignorées.
  */
 public class ScenarioParser {
 
-    public Scenario parse(List<String> lines) {
-        if (lines == null || lines.isEmpty()) {
+    public Scenario parse(List<String> input) {
+        List<String> lines = withoutTrailingBlankLines(input);
+        if (lines.isEmpty()) {
             throw new IllegalArgumentException("Input must contain at least one line.");
         }
 
@@ -45,6 +48,14 @@ public class ScenarioParser {
         }
 
         return new Scenario(lawn, programs);
+    }
+
+    private List<String> withoutTrailingBlankLines(List<String> lines) {
+        int end = lines.size();
+        while (end > 0 && lines.get(end - 1).isBlank()) {
+            end--;
+        }
+        return lines.subList(0, end);
     }
 
     // --- Parsing pelouse ---
@@ -116,25 +127,5 @@ public class ScenarioParser {
         }
 
         return commands;
-    }
-
-    // --- Résultat du parsing ---
-
-    public static class Scenario {
-        private final Lawn lawn;
-        private final List<MowerProgram> programs;
-
-        public Scenario(Lawn lawn, List<MowerProgram> programs) {
-            this.lawn = lawn;
-            this.programs = List.copyOf(programs);
-        }
-
-        public Lawn lawn() {
-            return lawn;
-        }
-
-        public List<MowerProgram> programs() {
-            return programs;
-        }
     }
 }
